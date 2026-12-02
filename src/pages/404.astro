@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Header } from "../components/Header";
+import { Footer } from "../components/Footer";
+import { Compass, ArrowLeft, MapPin } from "lucide-react";
+---
+
+<Layout
+  title="Page Not Found (404) | GWS World Travel"
+  description="The page you are looking for could not be found. Explore curated luxury journeys and day-by-day India itineraries with GWS World Travel."
+  noindex={true}
+>
+  <Header client:load />
+
+  <main class="min-h-[75vh] bg-[#F8F5EF] text-[#242923] pt-28 pb-20 flex items-center justify-center px-4">
+    <div class="max-w-2xl mx-auto text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#173D32]/10 text-[#173D32] text-xs font-bold tracking-[0.2em] uppercase">
+        <Compass className="w-4 h-4 text-[#C66B45]" />
+        <span>404 — Off the Mapped Trail</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl font-bold text-[#173D32] leading-tight">
+        This Destination <span class="italic font-light text-[#C66B45]">Could Not Be Found</span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-[#535B51] font-light leading-relaxed">
+        The route or page you requested may have moved or no longer exists. Return to our curated India expeditions or browse all day-by-day itineraries.
+      </p>
+
+      <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="/"
+          class="px-7 py-3.5 rounded-full bg-[#C66B45] hover:bg-[#A95532] text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-lg inline-flex items-center gap-2"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Return Home</span>
+        </a>
+
+        <a
+          href="/itinerary"
+          class="px-7 py-3.5 rounded-full border border-[#173D32] text-[#173D32] hover:bg-[#173D32] hover:text-white font-semibold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-2"
+        >
+          <MapPin className="w-4 h-4" />
+          <span>Browse All Itineraries</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <Footer client:load />
+</Layout>

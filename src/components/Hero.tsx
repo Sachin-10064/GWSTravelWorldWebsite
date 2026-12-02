@@ -63,11 +63,11 @@ export const Hero: React.FC = () => {
         { opacity: 1, y: 0, duration: 0.8, delay: 0.2 }
       );
 
-      // Headline split lines animation
+      // Headline subtle entrance without hiding LCP text
       tl.fromTo(
         headlineRef.current,
-        { opacity: 0, y: 40, filter: 'blur(4px)' },
-        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.1 },
+        { y: 18 },
+        { y: 0, duration: 0.7 },
         '-=0.5'
       );
 
@@ -129,7 +129,12 @@ export const Hero: React.FC = () => {
           >
             <img
               src={scene.image}
-              alt={scene.title}
+              alt={`${scene.title} — ${scene.desc}`}
+              width={1920}
+              height={1080}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              fetchPriority={idx === 0 ? 'high' : 'low'}
+              decoding={idx === 0 ? 'sync' : 'async'}
               className="w-full h-full object-cover object-center transform scale-105"
             />
           </div>

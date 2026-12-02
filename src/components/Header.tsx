@@ -59,11 +59,12 @@ export const Header: React.FC<HeaderProps> = ({ onSelectPackageCategory }) => {
     }
   }, [isPackagesOpen]);
 
-  const scrollToSection = (id: string) => {
+  const handleSectionNav = (e: React.MouseEvent<HTMLElement>, id: string) => {
     setIsMobileMenuOpen(false);
     setIsPackagesOpen(false);
     const element = document.getElementById(id);
     if (element) {
+      e.preventDefault();
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
@@ -96,6 +97,8 @@ export const Header: React.FC<HeaderProps> = ({ onSelectPackageCategory }) => {
           <img
             src="/logo.png"
             alt="GWS World Travel"
+            width={160}
+            height={64}
             className="h-11 sm:h-14 md:h-16 w-auto object-contain filter drop-shadow-md transition-transform duration-300 group-hover:scale-105"
           />
         </a>
@@ -103,26 +106,29 @@ export const Header: React.FC<HeaderProps> = ({ onSelectPackageCategory }) => {
         {/* Center Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-1 lg:space-x-3 text-sm font-medium">
 
-          <button
-            onClick={() => scrollToSection('explore')}
+          <a
+            href="/#explore"
+            onClick={(e) => handleSectionNav(e, 'explore')}
             className="px-3.5 py-2 text-white/90 hover:text-[#D8B878] transition-colors rounded-lg tracking-wide uppercase text-xs font-semibold"
           >
             Experiences
-          </button>
+          </a>
 
-          <button
-            onClick={() => scrollToSection('attractions')}
+          <a
+            href="/#attractions"
+            onClick={(e) => handleSectionNav(e, 'attractions')}
             className="px-3.5 py-2 text-white/90 hover:text-[#D8B878] transition-colors rounded-lg tracking-wide uppercase text-xs font-semibold"
           >
             Attractions
-          </button>
+          </a>
 
-          <button
-            onClick={() => scrollToSection('interactive-map')}
+          <a
+            href="/#interactive-map"
+            onClick={(e) => handleSectionNav(e, 'interactive-map')}
             className="px-3.5 py-2 text-white/90 hover:text-[#D8B878] transition-colors rounded-lg tracking-wide uppercase text-xs font-semibold"
           >
             Destinations & Map
-          </button>
+          </a>
 
           {/* Packages with GSAP Animated Dropdown */}
           <div
@@ -152,10 +158,11 @@ export const Header: React.FC<HeaderProps> = ({ onSelectPackageCategory }) => {
 
               <div ref={dropdownItemsRef} className="grid grid-cols-1 gap-2 pt-2">
                 {PACKAGE_CATEGORIES.map((pkg) => (
-                  <div
+                  <a
                     key={pkg.id}
-                    onClick={() => {
-                      scrollToSection('packages');
+                    href="/#packages"
+                    onClick={(e) => {
+                      handleSectionNav(e, 'packages');
                       if (onSelectPackageCategory) onSelectPackageCategory(pkg.id);
                     }}
                     className="group flex items-start gap-3.5 p-2.5 rounded-xl hover:bg-white/10 transition-all duration-200 cursor-pointer border border-transparent hover:border-[#D8B878]/30"
@@ -164,6 +171,10 @@ export const Header: React.FC<HeaderProps> = ({ onSelectPackageCategory }) => {
                       <img
                         src={pkg.image}
                         alt={pkg.title}
+                        width={64}
+                        height={64}
+                        loading="lazy"
+                        fetchPriority="low"
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                       />
                       <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent" />
@@ -184,18 +195,19 @@ export const Header: React.FC<HeaderProps> = ({ onSelectPackageCategory }) => {
                         <span className="text-[10px] text-white/60">{pkg.popularDestinations.slice(0, 3).join(', ')}</span>
                       </div>
                     </div>
-                  </div>
+                  </a>
                 ))}
               </div>
 
               <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between px-2 text-xs">
                 <span className="text-white/60 text-[11px]">Bespoke tailored itineraries available</span>
-                <button
-                  onClick={() => scrollToSection('packages')}
+                <a
+                  href="/#packages"
+                  onClick={(e) => handleSectionNav(e, 'packages')}
                   className="text-[#D8B878] hover:underline font-semibold text-xs flex items-center gap-1"
                 >
                   View All Packages →
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -210,13 +222,14 @@ export const Header: React.FC<HeaderProps> = ({ onSelectPackageCategory }) => {
 
         {/* Right Action: Enquire Now Button */}
         <div className="hidden md:flex items-center gap-4">
-          <button
-            onClick={() => scrollToSection('enquiry')}
+          <a
+            href="/#enquiry"
+            onClick={(e) => handleSectionNav(e, 'enquiry')}
             className="px-6 py-2.5 rounded-full bg-[#C66B45] hover:bg-[#A95532] text-white font-semibold text-xs tracking-wider uppercase transition-all duration-300 shadow-md hover:shadow-xl hover:scale-105 active:scale-95 border border-[#D8B878]/40 flex items-center gap-2"
           >
             <span>Enquire Now</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
 
         {/* Mobile Hamburger Button */}
@@ -233,52 +246,58 @@ export const Header: React.FC<HeaderProps> = ({ onSelectPackageCategory }) => {
       {isMobileMenuOpen && (
         <div className="md:hidden bg-[#0F2821] border-b border-[#D8B878]/30 px-6 py-6 space-y-4 animate-fade-in shadow-2xl">
           <div className="flex flex-col space-y-3 text-sm font-medium">
-            <button
-              onClick={() => scrollToSection('explore')}
-              className="text-left py-2 text-white/90 hover:text-[#D8B878] border-b border-white/5"
+            <a
+              href="/#explore"
+              onClick={(e) => handleSectionNav(e, 'explore')}
+              className="text-left py-2 text-white/90 hover:text-[#D8B878] border-b border-white/5 block"
             >
               Experiences & Categories
-            </button>
-            <button
-              onClick={() => scrollToSection('attractions')}
-              className="text-left py-2 text-white/90 hover:text-[#D8B878] border-b border-white/5"
+            </a>
+            <a
+              href="/#attractions"
+              onClick={(e) => handleSectionNav(e, 'attractions')}
+              className="text-left py-2 text-white/90 hover:text-[#D8B878] border-b border-white/5 block"
             >
               Iconic Attractions
-            </button>
-            <button
-              onClick={() => scrollToSection('interactive-map')}
-              className="text-left py-2 text-white/90 hover:text-[#D8B878] border-b border-white/5"
+            </a>
+            <a
+              href="/#interactive-map"
+              onClick={(e) => handleSectionNav(e, 'interactive-map')}
+              className="text-left py-2 text-white/90 hover:text-[#D8B878] border-b border-white/5 block"
             >
               Interactive India Map
-            </button>
-            <button
-              onClick={() => scrollToSection('packages')}
-              className="text-left py-2 text-white/90 hover:text-[#D8B878] border-b border-white/5"
+            </a>
+            <a
+              href="/#packages"
+              onClick={(e) => handleSectionNav(e, 'packages')}
+              className="text-left py-2 text-white/90 hover:text-[#D8B878] border-b border-white/5 block"
             >
               Curated Travel Packages
-            </button>
+            </a>
             <a
               href="/itinerary"
               className="text-left py-2 text-white/90 hover:text-[#D8B878] border-b border-white/5 block"
             >
               Day-by-Day Itineraries (Timeline)
             </a>
-            <button
-              onClick={() => scrollToSection('connected')}
-              className="text-left py-2 text-white/90 hover:text-[#D8B878] border-b border-white/5"
+            <a
+              href="/#connected"
+              onClick={(e) => handleSectionNav(e, 'connected')}
+              className="text-left py-2 text-white/90 hover:text-[#D8B878] border-b border-white/5 block"
             >
               Stories & Community
-            </button>
+            </a>
           </div>
 
           <div className="pt-2">
-            <button
-              onClick={() => scrollToSection('enquiry')}
+            <a
+              href="/#enquiry"
+              onClick={(e) => handleSectionNav(e, 'enquiry')}
               className="w-full py-3 rounded-full bg-[#C66B45] text-white font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg"
             >
               <span>Enquire Now</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
       )}

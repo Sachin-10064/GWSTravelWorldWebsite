@@ -23,9 +23,8 @@ import {
 export async function getStaticPaths() {
   const pathsMap = new Map<string, TripPackage>();
 
-  // 1. Add all trips from tripsData (both by id and by slug)
+  // 1. Add all trips from tripsData by canonical slug only (avoids duplicate trip-1..trip-6 routes)
   for (const trip of tripsData) {
-    pathsMap.set(trip.id, trip);
     pathsMap.set(trip.slug, trip);
   }
 
@@ -47,6 +46,57 @@ interface Props {
 }
 
 const { trip } = Astro.props;
+const siteOrigin = (Astro.site?.toString() ?? 'https://gws-travel-world.vercel.app').replace(/\/$/, '');
+const pageUrl = `${siteOrigin}/packages/${trip.slug}/`;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${siteOrigin}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Itineraries',
+      item: `${siteOrigin}/itinerary/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: trip.title,
+      item: pageUrl,
+    },
+  ],
+};
+
+const touristTripSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristTrip',
+  name: trip.title,
+  description: trip.description,
+  image: trip.image,
+  url: pageUrl,
+  touristType: 'Luxury Travelers',
+  provider: {
+    '@type': 'TravelAgency',
+    name: 'GWS World Travel',
+    url: `${siteOrigin}/`,
+  },
+  itinerary: {
+    '@type': 'ItemList',
+    numberOfItems: trip.itinerary?.length || 0,
+    itemListElement: (trip.itinerary || []).map((day, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: `Day ${day.dayNumber}: ${day.dayTitle}`,
+    })),
+  },
+};
 
 // Combine all distinct packages to offer comprehensive recommendations
 const allAvailableTrips = [
@@ -63,6 +113,8 @@ const otherTrips = allAvailableTrips
 <Layout 
   title={`${trip.title} — Day-by-Day Luxury Itinerary | GWS World Travel`}
   description={trip.description}
+  image={trip.image}
+  structuredData={[breadcrumbSchema, touristTripSchema]}
 >
   <!-- Global Navigation Header -->
   <Header client:load />
@@ -74,7 +126,10 @@ const otherTrips = allAvailableTrips
       <!-- Background Image with Parallax Vibe -->
       <img 
         src={trip.image} 
-        alt={trip.title}
+        alt={`${trip.title} — ${trip.location}`}
+        width={1920}
+        height={1080}
+        decoding="sync"
         class="absolute inset-0 w-full h-full object-cover object-center transform scale-105"
         loading="eager"
         fetchpriority="high"
@@ -301,7 +356,10 @@ const otherTrips = allAvailableTrips
                 <div class="relative h-48 overflow-hidden">
                   <img 
                     src={other.image} 
-                    alt={other.title}
+                    alt={`${other.title} — ${other.location}`}
+                    width={600}
+                    height={400}
+                    decoding="async"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />

@@ -1,11 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { TravelApp } from '../components/TravelApp';
+
+const siteOrigin = (Astro.site?.toString() ?? 'https://gws-travel-world.vercel.app').replace(/\/$/, '');
+
+const websiteSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	name: 'GWS World Travel',
+	url: `${siteOrigin}/`,
+	description:
+		'Curated luxury journeys and bespoke travel expeditions across India — Himalayas, Thar Desert, Kerala backwaters, heritage palaces, and coastal islands.',
+};
 ---
 
-<Layout 
+<Layout
 	title="GWS World Travel | Curated Luxury Journeys & Expeditions Across India"
 	description="Experience the extraordinary diversity of India with GWS World Travel: the high Himalayas, Thar Desert dunes, Kerala backwaters, royal palaces, and sacred ghats. Handcrafted luxury travel expeditions."
+	image="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=85"
+	structuredData={websiteSchema}
 >
 	<TravelApp client:load />
 </Layout>

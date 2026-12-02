@@ -103,7 +103,11 @@ export const AttractionsGallery: React.FC<AttractionsGalleryProps> = ({ onSelect
                 <div className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden backface-hidden border border-white/15 bg-[#0F2821]">
                   <img
                     src={attraction.image}
-                    alt={attraction.name}
+                    alt={`${attraction.name} in ${attraction.location}`}
+                    width={360}
+                    height={520}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
 

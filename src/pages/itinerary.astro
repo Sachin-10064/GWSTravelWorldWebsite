@@ -18,11 +18,51 @@ import {
 
 // Featured default trip for the interactive timeline
 const featuredTrip = tripsData[0]; // The Emerald Paradise Escape (12 Days)
+const siteOrigin = (Astro.site?.toString() ?? 'https://gws-travel-world.vercel.app').replace(/\/$/, '');
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${siteOrigin}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Itineraries',
+      item: `${siteOrigin}/itinerary/`,
+    },
+  ],
+};
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Curated Expeditions & Day-by-Day Itineraries | GWS World Travel',
+  description: 'Explore our signature day-by-day expedition timelines across India and the Andaman Islands.',
+  url: `${siteOrigin}/itinerary/`,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: tripsData.length,
+    itemListElement: tripsData.map((trip, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: trip.title,
+      url: `${siteOrigin}/packages/${trip.slug}/`,
+    })),
+  },
+};
 ---
 
 <Layout
   title="Curated Expeditions & Day-by-Day Itineraries | GWS World Travel"
   description="Explore our signature day-by-day expedition timelines. From 12-day Andaman island escapes to wild cave treks and luxury beach retreats."
+  image={featuredTrip.image}
+  structuredData={[breadcrumbSchema, collectionSchema]}
 >
   <Header client:load />
 
@@ -127,7 +167,10 @@ const featuredTrip = tripsData[0]; // The Emerald Paradise Escape (12 Days)
                   <div class="relative h-56 overflow-hidden">
                     <img
                       src={trip.image}
-                      alt={trip.title}
+                      alt={`${trip.title} — ${trip.location}`}
+                      width={600}
+                      height={400}
+                      decoding="async"
                       class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
                       loading="lazy"
                     />

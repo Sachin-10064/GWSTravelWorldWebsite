@@ -134,6 +134,7 @@ export const StayConnected: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
+                    aria-label="Email address for The India Dispatch newsletter"
                     className="flex-1 px-4 py-2.5 rounded-full bg-[#F8F5EF] border border-[#DDE5D8] text-xs text-[#242923] focus:outline-none focus:border-[#C66B45]"
                   />
                   <button
@@ -166,7 +167,11 @@ export const StayConnected: React.FC = () => {
           >
             <img
               src={item.image}
-              alt={item.title}
+              alt={`${item.title}, ${item.location}`}
+              width={400}
+              height={300}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500 ease-out"
             />
             <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3 text-white">

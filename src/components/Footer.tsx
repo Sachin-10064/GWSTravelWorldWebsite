@@ -5,9 +5,12 @@ import { InstagramIcon, YoutubeIcon, FacebookIcon } from './SocialIcons';
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
-  const scrollTo = (id: string) => {
+  const handleScrollTo = (e: React.MouseEvent<HTMLElement>, id: string) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -25,12 +28,13 @@ export const Footer: React.FC = () => {
             </p>
           </div>
           
-          <button
-            onClick={() => scrollTo('enquiry')}
+          <a
+            href="/#enquiry"
+            onClick={(e) => handleScrollTo(e, 'enquiry')}
             className="px-6 py-3 rounded-full bg-[#C66B45] hover:bg-[#A95532] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-lg"
           >
             Start Planning
-          </button>
+          </a>
         </div>
       </div>
 
@@ -44,6 +48,9 @@ export const Footer: React.FC = () => {
                 <img 
                   src="/logo.png" 
                   alt="GWS World Travel" 
+                  width={200}
+                  height={80}
+                  loading="lazy"
                   className="h-16 sm:h-20 w-auto object-contain filter drop-shadow-md transition-transform duration-300 group-hover:scale-105" 
                 />
               </a>
@@ -92,29 +99,29 @@ export const Footer: React.FC = () => {
             </span>
             <ul className="space-y-2.5 text-xs text-white/70 font-light">
               <li>
-                <button onClick={() => scrollTo('interactive-map')} className="hover:text-white transition-colors">
+                <a href="/#interactive-map" onClick={(e) => handleScrollTo(e, 'interactive-map')} className="hover:text-white transition-colors">
                   All Indian States
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo('explore')} className="hover:text-white transition-colors">
+                <a href="/#explore" onClick={(e) => handleScrollTo(e, 'explore')} className="hover:text-white transition-colors">
                   Travel Experiences
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo('attractions')} className="hover:text-white transition-colors">
+                <a href="/#attractions" onClick={(e) => handleScrollTo(e, 'attractions')} className="hover:text-white transition-colors">
                   Iconic Attractions
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo('interactive-map')} className="hover:text-white transition-colors">
-                  Interactive India Map
-                </button>
+                <a href="/itinerary" className="hover:text-white transition-colors">
+                  Day-by-Day Itineraries
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo('connected')} className="hover:text-white transition-colors">
+                <a href="/#connected" onClick={(e) => handleScrollTo(e, 'connected')} className="hover:text-white transition-colors">
                   The India Dispatch
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -122,56 +129,54 @@ export const Footer: React.FC = () => {
           {/* Column 2: Travel Packages */}
           <div className="space-y-4">
             <span className="text-xs font-bold uppercase tracking-widest text-[#D8B878] block">
-              Travel Packages
+              Signature Packages
             </span>
             <ul className="space-y-2.5 text-xs text-white/70 font-light">
               <li>
-                <button onClick={() => scrollTo('packages')} className="hover:text-white transition-colors">
-                  Solo Trips
-                </button>
+                <a href="/packages/rajasthan-royal-heritage" className="hover:text-white transition-colors">
+                  Rajasthan Royal Heritage
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo('packages')} className="hover:text-white transition-colors">
-                  Family Holidays
-                </button>
+                <a href="/packages/kerala-backwater-escape" className="hover:text-white transition-colors">
+                  Kerala Backwater Escape
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo('packages')} className="hover:text-white transition-colors">
-                  Couple Getaways
-                </button>
+                <a href="/packages/himalayan-high-altitude" className="hover:text-white transition-colors">
+                  Himalayan High-Altitude
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo('packages')} className="hover:text-white transition-colors">
-                  Honeymoon Packages
-                </button>
+                <a href="/packages/golden-triangle-varanasi" className="hover:text-white transition-colors">
+                  Golden Triangle &amp; Varanasi
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo('packages')} className="hover:text-white transition-colors">
-                  Group Expeditions
-                </button>
+                <a href="/packages/wildlife-safari-expedition" className="hover:text-white transition-colors">
+                  Wildlife Safari Expedition
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Contact & Ateliers */}
+          {/* Column 3: Concierge */}
           <div className="space-y-4">
             <span className="text-xs font-bold uppercase tracking-widest text-[#D8B878] block">
-              Concierge Desks
+              Travel Concierge
             </span>
             <ul className="space-y-3 text-xs text-white/70 font-light">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-3.5 h-3.5 text-[#C66B45] shrink-0 mt-0.5" />
                 <span>
-                  <strong>New Delhi:</strong> 14 Barakhamba Road, Connaught Place
+                  Bespoke Expeditions Across India
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="w-3.5 h-3.5 text-[#C66B45] shrink-0 mt-0.5" />
-                <span>+91 (011) 4820-9900</span>
-              </li>
-              <li className="flex items-start gap-2.5">
                 <Mail className="w-3.5 h-3.5 text-[#C66B45] shrink-0 mt-0.5" />
-                <span>concierge@atulyajourneys.in</span>
+                <a href="/#enquiry" onClick={(e) => handleScrollTo(e, 'enquiry')} className="hover:text-white transition-colors">
+                  Submit a Custom Trip Enquiry
+                </a>
               </li>
             </ul>
           </div>
@@ -180,11 +185,11 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar: Copyright & Legal */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/50 font-light">
-          <p>© {currentYear} Atulya Journeys Ltd. All rights reserved. Crafted with devotion for travelers across the world.</p>
+          <p>© {currentYear} GWS World Travel. All rights reserved. Crafted with devotion for travelers across the world.</p>
           <div className="flex items-center gap-6">
-            <a href="#privacy" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#terms" className="hover:text-white transition-colors">Terms & Conditions</a>
-            <a href="#disclaimer" className="hover:text-white transition-colors">Traveler Safety Charter</a>
+            <a href="/itinerary" className="hover:text-white transition-colors">All Itineraries</a>
+            <a href="/#packages" onClick={(e) => handleScrollTo(e, 'packages')} className="hover:text-white transition-colors">Packages</a>
+            <a href="/#enquiry" onClick={(e) => handleScrollTo(e, 'enquiry')} className="hover:text-white transition-colors">Enquire Now</a>
           </div>
         </div>
 

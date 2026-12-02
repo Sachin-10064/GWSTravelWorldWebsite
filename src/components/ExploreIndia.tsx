@@ -31,8 +31,11 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
       {/* Background Image with Zoom on Hover */}
       <img
         src={experience.image}
-        alt={experience.title}
+        alt={`${experience.title} — ${experience.subtitle}`}
+        width={800}
+        height={600}
         loading="lazy"
+        decoding="async"
         className="w-full h-full object-cover object-center transform scale-100 group-hover:scale-105 transition-transform duration-700 ease-out"
         onError={(e) => {
           e.currentTarget.src = "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=80";

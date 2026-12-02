@@ -116,7 +116,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
           description: formData.description,
         }),
       });
-      const generatedRef = `ATU-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const generatedRef = `GWS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
       setReferenceId(generatedRef);
       setIsSubmitted(true);
     } catch (err) {

@@ -89,7 +89,11 @@ export const PopularPackages: React.FC<PopularPackagesProps> = ({
                 <div className="relative h-64 w-full overflow-hidden">
                   <img
                     src={pkg.heroImage}
-                    alt={pkg.title}
+                    alt={`${pkg.title} — ${pkg.region} luxury tour`}
+                    width={600}
+                    height={400}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transform scale-100 group-hover:scale-110 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
@@ -120,7 +124,9 @@ export const PopularPackages: React.FC<PopularPackagesProps> = ({
                 {/* Card Content Area */}
                 <div className="p-6">
                   <h3 className="font-serif text-2xl font-bold text-[#173D32] leading-tight group-hover:text-[#C66B45] transition-colors">
-                    {pkg.title}
+                    <a href={`/packages/${pkg.id}`} className="hover:underline underline-offset-4">
+                      {pkg.title}
+                    </a>
                   </h3>
 
                   <p className="text-xs text-[#C66B45] italic font-serif mt-1">
